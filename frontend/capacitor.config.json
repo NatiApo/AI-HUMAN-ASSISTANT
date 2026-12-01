@@ -5,6 +5,9 @@
   "server": {
     "url": "https://ai-human-7uao.onrender.com",
     "cleartext": false,
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "allowNavigation": [
+      "ai-human-7uao.onrender.com"
+    ]
   }
 }
