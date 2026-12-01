@@ -76,7 +76,7 @@ export default function App() {
   const askAbout = (f) => { setAttached([{ id: f.id, name: f.name }]); setView('chat'); toast(`“${f.name}” is attached. Ask your question.`); };
 
   if (user === undefined || !config) return <div className="boot"><div className="spinner" /></div>;
-  if (!user) return <><AuthScreen t={makeT('en')} config={config} onDone={async () => { await loadSession(); }} /><Toasts items={toasts} /></>;
+  if (!user) return <><div className="apk-download-banner"><div className="apk-download-copy"><b>AI HUMAN for Android</b><span>Get the app on your Android phone</span></div><a className="btn apk-download-button" href="https://github.com/NatiApo/AI-HUMAN-ASSISTANT/releases/latest/download/ai-human.apk" download><span aria-hidden="true">↓</span> Download APK</a></div><AuthScreen t={makeT('en')} config={config} onDone={async () => { await loadSession(); }} /><Toasts items={toasts} /></>;
   if (!prefs) return <div className="boot"><div className="spinner" /></div>;
   if (!prefs.welcome_done) return <><Welcome t={t} prefs={prefs} onStart={(p) => savePrefs(p)} /><Toasts items={toasts} /></>;
 
@@ -95,6 +95,7 @@ export default function App() {
         <header className="topbar">
           <button className="icon-btn burger" onClick={() => setMenu(true)} aria-label="Menu">☰</button>
           <h2 className="top-title">{title}</h2>
+          <a className="apk-top-link" href="https://github.com/NatiApo/AI-HUMAN-ASSISTANT/releases/latest/download/ai-human.apk" download>↓ Download APK</a>
           <div className="grow" />
           <select className="mini-select" value={prefs.language} onChange={(e) => savePrefs({ language: e.target.value, voice: '' })} aria-label="Language">{ALL_LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
           <div className="seg mini">{['female', 'male'].map((g) => <button key={g} className={prefs.avatar === g ? 'on' : ''} onClick={() => savePrefs({ avatar: g, voice: '' })}>{t(g)}</button>)}</div>
