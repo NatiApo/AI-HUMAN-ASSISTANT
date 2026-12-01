@@ -154,3 +154,18 @@ label { display: grid; gap: 6px; font-size: .88rem; color: var(--muted); } label
 .plan summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; list-style: none; } .plan summary::-webkit-details-marker { display: none; } .plan summary label { display: inline-flex; margin: 0; }
 .plan summary::before { content: '▸'; color: var(--muted); } .plan details[open] > summary::before { content: '▾'; }
 @media (max-width: 980px) { .grid2 { grid-template-columns: 1fr; } .row { flex-wrap: wrap; } .stage-controls .pill-btn { padding: 6px 11px; } .row-actions { width: 100%; } }
+
+
+/* ---------- Android APK download ---------- */
+.apk-download-banner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--border); background: rgba(10,15,31,.88); backdrop-filter: blur(16px); }
+.apk-download-copy { display: grid; gap: 2px; color: #fff; }
+.apk-download-copy span { color: #b9c5e4; font-size: .84rem; }
+.apk-download-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; text-decoration: none; }
+.apk-top-link { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border: 1px solid var(--accent); border-radius: 10px; color: var(--text); text-decoration: none; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.apk-top-link:hover { background: rgba(91,140,255,.16); }
+@media (max-width: 600px) {
+  .apk-download-banner { padding: 10px 14px; gap: 10px; }
+  .apk-download-copy span { font-size: .72rem; }
+  .apk-download-button { padding: 9px 12px; font-size: .82rem; }
+  .apk-top-link { font-size: .72rem; padding: 6px 8px; }
+}
