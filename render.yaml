@@ -1,0 +1,39 @@
+﻿# One-click publishing on Render (https://render.com): New + > Blueprint > choose this GitHub repository.
+# One service runs the website AND the API. The database stays in TiDB Cloud.
+services:
+  - type: web
+    name: ai-human
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install
+    startCommand: npm --prefix backend run migrate && npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 4000
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: ai_human
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: REGISTRATION_CODE
+        sync: false
+      - key: DAILY_MESSAGE_LIMIT
+        value: 200
+      - key: LIVE_BUILD_ENABLED
+        value: false
+
+

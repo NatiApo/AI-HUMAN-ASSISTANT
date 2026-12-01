@@ -1,0 +1,17 @@
+import { speakable, splitSentences, detectLang, charShape, hasEthiopic } from '../src/speech.js';
+let pass = 0; let fail = 0;
+const ok = (n, c, d = '') => { c ? pass++ : fail++; console.log(c ? 'PASS ' : 'FAIL ', n, c ? '' : d); };
+ok('Markdown symbols are not read aloud', speakable('**Hello** `code` [link](https://x.com)\n# Title\n- item [1]') === 'Hello code link Title item');
+ok('Code blocks are skipped by the voice', speakable('Before ```js\nlet a=1\n``` after') === 'Before after');
+ok('Plain links are not spoken', !/http/.test(speakable('See https://example.com/page now')));
+const s = splitSentences('First sentence. Second one! Third? ሰላም። እንዴት ነህ?');
+ok('Sentences split on . ! ? and the Amharic full stop', s.length === 5, JSON.stringify(s));
+const long = splitSentences('word '.repeat(80)); ok('Long text is cut into voice-safe chunks', long.every((x) => x.length <= 190) && long.length > 1, long.map((x) => x.length).join(','));
+ok('Amharic text is detected', detectLang('ሰላም እንዴት ነህ') === 'am' && hasEthiopic('ሰላም'));
+ok('English keeps the chosen language', detectLang('Hello there', 'om') === 'om' && detectLang('', 'en') === 'en');
+ok('Mixed text mostly English stays on the chosen language', detectLang('Hello ሰላም and more english words here', 'en') === 'en');
+ok('Open vowel opens the mouth wide', charShape('a').open === 1 && charShape('o').round > 0.5 && charShape('i').wide === 1);
+ok('Lips close for b, m, p', charShape('m').open === 0 && charShape('B').open === 0);
+ok('Ethiopic syllables also move the mouth', charShape('ሰ').open > 0 && charShape('ሳ').open === 1);
+ok('Pauses nearly close the mouth', charShape('.').open < 0.1 && charShape(' ').open < 0.1);
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
