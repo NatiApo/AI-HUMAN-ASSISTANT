@@ -1,0 +1,10 @@
+{
+  "appId": "com.natiapo.aihuman",
+  "appName": "AI HUMAN",
+  "webDir": "dist",
+  "server": {
+    "url": "https://ai-human-7uao.onrender.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
